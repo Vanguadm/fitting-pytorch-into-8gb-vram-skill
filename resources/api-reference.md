@@ -1,0 +1,200 @@
+# API - every PyTorch name a candidate may cite (verified live; this list is complete)
+
+Verified on torch 2.9.1+rocmsdk20260116 (hip 7.2.26024-f6f897bd3d, cuda None), Python 3.12.10, 2026-12-24.
+GPU visible to this build: True (AMD Radeon RX 9070 XT, 15.92 GiB)
+
+A dotted `torch.` name outside this file is not verified here. The gauntlet script resolves every name against the installed torch (3,850 names import); write from this file where you can, because a name the script cannot resolve drops the whole candidate.
+A keyword argument listed under kwargs_unverified was not checked (builtin signature) - cite it only if GROUND-TRUTH.md states it.
+
+## Verified names
+- `torch.autocast` (class) `(device_type: str, dtype: Optional[torch.dtype] = None, enabled: bool = True, cache_enabled: Optional[bool] = None)` kwargs verified: device_type, dtype, enabled, cache_enabled
+- `torch.amp.autocast` (class) `(device_type: str, dtype: Optional[torch.dtype] = None, enabled: bool = True, cache_enabled: Optional[bool] = None)` kwargs verified: device_type, dtype, enabled
+- `torch.amp.GradScaler` (class) `(device: 'str' = 'cuda', init_scale: 'float' = 65536.0, growth_factor: 'float' = 2.0, backoff_factor: 'float' = 0.5, growth_interval: 'int' = 2000, enabled: 'bool' = True) -> 'None'` kwargs verified: device, init_scale, growth_factor, backoff_factor, growth_interval, enabled
+- `torch.cuda.amp.GradScaler` (class) `(init_scale: float = 65536.0, growth_factor: float = 2.0, backoff_factor: float = 0.5, growth_interval: int = 2000, enabled: bool = True) -> None`
+- `torch.amp.GradScaler.scale` (callable) `(self, outputs: 'Union[torch.Tensor, Iterable[torch.Tensor]]') -> 'Union[torch.Tensor, Iterable[torch.Tensor]]'`
+- `torch.amp.GradScaler.step` (callable) `(self, optimizer: 'torch.optim.Optimizer', *args: 'Any', **kwargs: 'Any') -> 'Optional[float]'`
+- `torch.amp.GradScaler.update` (callable) `(self, new_scale: 'Optional[Union[float, torch.Tensor]]' = None) -> 'None'`
+- `torch.amp.GradScaler.unscale_` (callable) `(self, optimizer: 'torch.optim.Optimizer') -> 'None'`
+- `torch.utils.checkpoint.checkpoint` (callable) `(function, *args, use_reentrant: Optional[bool] = None, context_fn: Callable[[], Tuple[ContextManager, ContextManager]] = <function noop_context_fn at 0x00000211D6FE0F40>, determinism_check: str = 'default', debug: bool = False, early_stop: bool = True, **kwargs)` kwargs verified: use_reentrant, determinism_check, debug | kwargs_unverified: preserve_rng_state
+- `torch.utils.checkpoint.checkpoint_sequential` (callable) `(functions, segments, input, use_reentrant=None, **kwargs)` kwargs verified: use_reentrant
+- `torch.autograd.graph.save_on_cpu` (class) `(pin_memory: bool = False, device_type: str = 'cuda') -> None` kwargs verified: pin_memory, device_type
+- `torch.autograd.graph.saved_tensors_hooks` (class) `(pack_hook: Callable[[torch.Tensor], Any], unpack_hook: Callable[[Any], torch.Tensor]) -> None` kwargs verified: pack_hook, unpack_hook
+- `torch.cuda.is_available` (callable) `() -> bool`
+- `torch.cuda.device_count` (callable) `() -> int`
+- `torch.cuda.get_device_name` (callable) `(device: 'Device' = None) -> str`
+- `torch.cuda.get_device_properties` (callable) `(device: 'Device' = None) -> torch._C._CudaDeviceProperties`
+- `torch.cuda.memory_allocated` (callable) `(device: 'Device' = None) -> int` kwargs verified: device
+- `torch.cuda.max_memory_allocated` (callable) `(device: 'Device' = None) -> int` kwargs verified: device
+- `torch.cuda.memory_reserved` (callable) `(device: 'Device' = None) -> int` kwargs verified: device
+- `torch.cuda.max_memory_reserved` (callable) `(device: 'Device' = None) -> int` kwargs verified: device
+- `torch.cuda.memory_summary` (callable) `(device: 'Device' = None, abbreviated: bool = False) -> str` kwargs verified: device, abbreviated
+- `torch.cuda.memory_stats` (callable) `(device: 'Device' = None) -> dict[str, typing.Any]` kwargs verified: device
+- `torch.cuda.mem_get_info` (callable) `(device: 'Device' = None) -> tuple[int, int]` kwargs verified: device
+- `torch.cuda.reset_peak_memory_stats` (callable) `(device: 'Device' = None) -> None` kwargs verified: device
+- `torch.cuda.reset_max_memory_allocated` (callable) `(device: 'Device' = None) -> None` kwargs verified: device
+- `torch.cuda.empty_cache` (callable) `() -> None`
+- `torch.cuda.set_per_process_memory_fraction` (callable) `(fraction, device: 'Device' = None) -> None` kwargs verified: fraction, device
+- `torch.cuda.synchronize` (callable) `(device: 'Device' = None) -> None` kwargs verified: device
+- `torch.cuda.memory._record_memory_history` (callable) `(enabled: Optional[str] = 'all', context: Optional[str] = 'all', stacks: str = 'all', max_entries: int = 9223372036854775807, device: 'Device' = None, clear_history: bool = False, compile_context: bool = False, global_record_annotations: bool = False)` kwargs verified: enabled, context, stacks, max_entries
+- `torch.cuda.memory._dump_snapshot` (callable) `(filename='dump_snapshot.pickle')` kwargs verified: filename
+- `torch.cuda.memory._snapshot` (callable) `(device: 'Device' = None)`
+- `torch.cuda.memory._set_allocator_settings` (callable) `(env: str)`
+- `torch.cuda.OutOfMemoryError` (class) `(signature unavailable: builtin)`
+- `torch.OutOfMemoryError` (class) `(signature unavailable: builtin)`
+- `torch.cuda.Stream` (class) `(device=None, priority=0, **kwargs)`
+- `torch.cuda.stream` (callable) `(stream: Optional[ForwardRef('torch.cuda.Stream')]) -> torch.cuda.StreamContext`
+- `torch.optim.AdamW` (class) `(params: Union[collections.abc.Iterable[torch.Tensor], collections.abc.Iterable[dict[str, Any]], collections.abc.Iterable[tuple[str, torch.Tensor]]], lr: Union[float, torch.Tensor] = 0.001, betas: tuple[typing.Union[float, torch.Tensor], typing.Union[float, torch.Tensor]] = (0.9, 0.999), eps: float = 1e-08, weight_decay: float = 0.01, amsgrad: bool = False, *, maximize: bool = False, foreach: Optional[bool] = None, capturable: bool = False, differentiable: bool = False, fused: Optional[bool] = None)` kwargs verified: lr, betas, eps, weight_decay, amsgrad, foreach, fused, capturable, differentiable, maximize
+- `torch.optim.Adam` (class) `(params: Union[collections.abc.Iterable[torch.Tensor], collections.abc.Iterable[dict[str, Any]], collections.abc.Iterable[tuple[str, torch.Tensor]]], lr: Union[float, torch.Tensor] = 0.001, betas: tuple[typing.Union[float, torch.Tensor], typing.Union[float, torch.Tensor]] = (0.9, 0.999), eps: float = 1e-08, weight_decay: float = 0, amsgrad: bool = False, *, foreach: Optional[bool] = None, maximize: bool = False, capturable: bool = False, differentiable: bool = False, fused: Optional[bool] = None, decoupled_weight_decay: bool = False)` kwargs verified: foreach, fused
+- `torch.optim.SGD` (class) `(params: Union[collections.abc.Iterable[torch.Tensor], collections.abc.Iterable[dict[str, Any]], collections.abc.Iterable[tuple[str, torch.Tensor]]], lr: Union[float, torch.Tensor] = 0.001, momentum: float = 0, dampening: float = 0, weight_decay: Union[float, torch.Tensor] = 0, nesterov: bool = False, *, maximize: bool = False, foreach: Optional[bool] = None, differentiable: bool = False, fused: Optional[bool] = None)` kwargs verified: momentum, foreach, fused
+- `torch.optim.Adafactor` (class) `(params: Union[collections.abc.Iterable[torch.Tensor], collections.abc.Iterable[dict[str, Any]], collections.abc.Iterable[tuple[str, torch.Tensor]]], lr: Union[float, torch.Tensor] = 0.01, beta2_decay: float = -0.8, eps: tuple[typing.Optional[float], float] = (None, 0.001), d: float = 1.0, weight_decay: float = 0.0, *, foreach: Optional[bool] = None, maximize: bool = False)` kwargs verified: lr, beta2_decay, eps, d, weight_decay, foreach, maximize
+- `torch.optim.Optimizer.zero_grad` (callable) `(self, set_to_none: bool = True) -> None` kwargs verified: set_to_none
+- `torch.nn.Module.zero_grad` (callable) `(self, set_to_none: bool = True) -> None` kwargs verified: set_to_none
+- `torch.nn.Module.to` (callable) `(self, *args, **kwargs)`
+- `torch.nn.Module.half` (callable) `(self) -> Self`
+- `torch.nn.Module.bfloat16` (callable) `(self) -> Self`
+- `torch.nn.Module.eval` (callable) `(self) -> Self`
+- `torch.nn.Module.requires_grad_` (callable) `(self, requires_grad: bool = True) -> Self` kwargs verified: requires_grad
+- `torch.nn.Module.register_forward_pre_hook` (callable) `(self, hook: Union[Callable[[~T, tuple[Any, ...]], Optional[Any]], Callable[[~T, tuple[Any, ...], dict[str, Any]], Optional[tuple[Any, dict[str, Any]]]]], *, prepend: bool = False, with_kwargs: bool = False) -> torch.utils.hooks.RemovableHandle`
+- `torch.nn.Module.register_full_backward_hook` (callable) `(self, hook: Callable[[ForwardRef('Module'), Union[tuple[torch.Tensor, ...], torch.Tensor], Union[tuple[torch.Tensor, ...], torch.Tensor]], Union[NoneType, tuple[torch.Tensor, ...], torch.Tensor]], prepend: bool = False) -> torch.utils.hooks.RemovableHandle`
+- `torch.nn.functional.scaled_dot_product_attention` (callable) `(signature unavailable: builtin)` | kwargs_unverified (builtin signature): attn_mask, dropout_p, is_causal, scale, enable_gqa; GROUND-TRUTH.md states is_causal=True
+- `torch.nn.attention.sdpa_kernel` (callable) `(backends: Union[list[torch.nn.attention._SDPBackend], torch.nn.attention._SDPBackend], set_priority: bool = False)` kwargs verified: backends
+- `torch.nn.attention.SDPBackend` (class) `(signature unavailable: builtin)`
+- `torch.nn.utils.clip_grad_norm_` (callable) `(parameters: Union[torch.Tensor, Iterable[torch.Tensor]], max_norm: float, norm_type: float = 2.0, error_if_nonfinite: bool = False, foreach: Optional[bool] = None) -> torch.Tensor` kwargs verified: max_norm, norm_type, error_if_nonfinite, foreach
+- `torch.nn.utils.clip_grad_value_` (callable) `(parameters: Union[torch.Tensor, Iterable[torch.Tensor]], clip_value: float, foreach: Optional[bool] = None) -> None` kwargs verified: clip_value, foreach
+- `torch.compile` (callable) `(model: Optional[Callable[~_InputT, ~_RetT]] = None, *, fullgraph: bool = False, dynamic: Optional[bool] = None, backend: Union[str, Callable] = 'inductor', mode: Optional[str] = None, options: Optional[dict[str, Union[str, int, bool, Callable]]] = None, disable: bool = False) -> Union[Callable[[Callable[~_InputT, ~_RetT]], Callable[~_InputT, ~_RetT]], Callable[~_InputT, ~_RetT]]` kwargs verified: fullgraph, dynamic, backend, mode, options, disable
+- `torch.inference_mode` (class) `(mode=True)` kwargs verified: mode
+- `torch.no_grad` (class) `() -> None`
+- `torch.set_grad_enabled` (class) `(mode: bool) -> None` kwargs verified: mode
+- `torch.channels_last` (memory_format)
+- `torch.contiguous_format` (memory_format)
+- `torch.utils.data.DataLoader` (class) `(dataset: 'Dataset[_T_co]', batch_size: 'Optional[int]' = 1, shuffle: 'Optional[bool]' = None, sampler: 'Union[Sampler, Iterable, None]' = None, batch_sampler: 'Union[Sampler[list], Iterable[list], None]' = None, num_workers: 'int' = 0, collate_fn: 'Optional[_collate_fn_t]' = None, pin_memory: 'bool' = False, drop_last: 'bool' = False, timeout: 'float' = 0, worker_init_fn: 'Optional[_worker_init_fn_t]' = None, multiprocessing_context=None, generator=None, *, prefetch_factor: 'Optional[int]' = None, persistent_workers: 'bool' = False, pin_memory_device: 'str' = '', in_order: 'bool' = True) -> 'None'` kwargs verified: batch_size, shuffle, num_workers, pin_memory, drop_last, prefetch_factor, persistent_workers, pin_memory_device
+- `torch.bfloat16` (dtype)
+- `torch.float16` (dtype)
+- `torch.float32` (dtype)
+- `torch.float8_e4m3fn` (dtype)
+- `torch.float8_e5m2` (dtype)
+- `torch.int8` (dtype)
+- `torch.backends.cuda.matmul.allow_tf32` (bool)
+- `torch.backends.cudnn.allow_tf32` (bool)
+- `torch.backends.cudnn.benchmark` (bool)
+- `torch.set_float32_matmul_precision` (callable) `(precision: str) -> None` kwargs verified: precision
+- `torch.get_default_dtype` (callable) `(signature unavailable: builtin)`
+- `torch.set_default_dtype` (callable) `(d: 'torch.dtype', /) -> None`
+- `torch.Tensor.to` (callable) `(signature unavailable: builtin)`
+- `torch.Tensor.element_size` (callable) `(signature unavailable: builtin)`
+- `torch.Tensor.numel` (callable) `(signature unavailable: builtin)`
+- `torch.Tensor.untyped_storage` (callable) `(signature unavailable: builtin)`
+- `torch.Tensor.detach` (callable) `(signature unavailable: builtin)`
+- `torch.Tensor.cpu` (callable) `(signature unavailable: builtin)`
+- `torch.Tensor.pin_memory` (callable) `(signature unavailable: builtin)`
+- `torch.Tensor.record_stream` (callable) `(signature unavailable: builtin)`
+- `torch.Tensor.data_ptr` (callable) `(signature unavailable: builtin)`
+- `torch.nn.Module.parameters` (callable) `(self, recurse: bool = True) -> collections.abc.Iterator[torch.nn.parameter.Parameter]`
+- `torch.nn.Module.named_parameters` (callable) `(self, prefix: str = '', recurse: bool = True, remove_duplicate: bool = True) -> collections.abc.Iterator[tuple[str, torch.nn.parameter.Parameter]]`
+- `torch.nn.Module.buffers` (callable) `(self, recurse: bool = True) -> collections.abc.Iterator[torch.Tensor]`
+- `torch.nn.Parameter` (class) `(data=None, requires_grad=True)`
+- `torch.nn.Embedding` (class) `(num_embeddings: int, embedding_dim: int, padding_idx: Optional[int] = None, max_norm: Optional[float] = None, norm_type: float = 2.0, scale_grad_by_freq: bool = False, sparse: bool = False, _weight: Optional[torch.Tensor] = None, _freeze: bool = False, device=None, dtype=None) -> None`
+- `torch.nn.Linear` (class) `(in_features: int, out_features: int, bias: bool = True, device=None, dtype=None) -> None`
+- `torch.nn.CrossEntropyLoss` (class) `(weight: Optional[torch.Tensor] = None, size_average=None, ignore_index: int = -100, reduce=None, reduction: str = 'mean', label_smoothing: float = 0.0) -> None` kwargs verified: ignore_index, reduction, label_smoothing
+- `torch.nn.functional.cross_entropy` (callable) `(input: torch.Tensor, target: torch.Tensor, weight: Optional[torch.Tensor] = None, size_average: Optional[bool] = None, ignore_index: int = -100, reduce: Optional[bool] = None, reduction: str = 'mean', label_smoothing: float = 0.0) -> torch.Tensor` kwargs verified: ignore_index, reduction
+- `torch.nn.utils.parametrize` (module)
+- `torch.nn.utils.stateless.functional_call` (callable) `(module: 'torch.nn.Module', parameters_and_buffers: dict[str, torch.Tensor], args: Union[Any, tuple, NoneType] = None, kwargs: Optional[dict[str, Any]] = None, *, tie_weights: bool = True, strict: bool = False)`
+- `torch.func.functional_call` (callable) `(module: 'torch.nn.Module', parameter_and_buffer_dicts: Union[dict[str, torch.Tensor], collections.abc.Sequence[dict[str, torch.Tensor]]], args: Union[Any, tuple, NoneType] = None, kwargs: Optional[dict[str, Any]] = None, *, tie_weights: bool = True, strict: bool = False)`
+- `torch.ao.quantization.quantize_dynamic` (callable) `(model, qconfig_spec=None, dtype=torch.qint8, mapping=None, inplace=False)` kwargs verified: qconfig_spec, dtype
+- `torch.quantization.quantize_dynamic` (callable) `(model, qconfig_spec=None, dtype=torch.qint8, mapping=None, inplace=False)`
+- `torch.ao.quantization.quantize_pt2e.prepare_pt2e` (callable) `(model: torch.fx.graph_module.GraphModule, quantizer: torch.ao.quantization.quantizer.quantizer.Quantizer) -> torch.fx.graph_module.GraphModule`
+- `torch.ao.quantization.quantize_pt2e.convert_pt2e` (callable) `(model: torch.fx.graph_module.GraphModule, use_reference_representation: bool = False, fold_quantize: bool = True) -> torch.fx.graph_module.GraphModule`
+- `torch.export.export` (callable) `(mod: torch.nn.modules.module.Module, args: tuple[typing.Any, ...], kwargs: Optional[collections.abc.Mapping[str, Any]] = None, *, dynamic_shapes: Union[dict[str, Any], tuple[Any, ...], list[Any], NoneType] = None, strict: bool = False, preserve_module_call_signature: tuple[str, ...] = (), prefer_deferred_runtime_asserts_over_guards: bool = False) -> torch.export.exported_program.ExportedProgram`
+- `torch.nn.utils.prune` (module)
+- `torch.cuda.graphs.CUDAGraph` (class) `(keep_graph: 'bool' = False) -> 'Self'`
+- `torch.cuda.CUDAGraph` (class) `(keep_graph: 'bool' = False) -> 'Self'`
+- `torch.cuda.make_graphed_callables` (callable) `(callables: 'Union[_ModuleOrCallable, tuple[_ModuleOrCallable, ...]]', sample_args: 'Union[tuple[Tensor, ...], tuple[tuple[Tensor, ...], ...]]', num_warmup_iters: 'int' = 3, allow_unused_input: 'bool' = False, pool: 'Optional[_POOL_HANDLE]' = None) -> 'Union[_ModuleOrCallable, tuple[_ModuleOrCallable, ...]]'`
+- `torch.save` (callable) `(obj: object, f: Union[str, os.PathLike[str], IO[bytes]], pickle_module: Any = <module 'pickle'>, pickle_protocol: int = 2, _use_new_zipfile_serialization: bool = True, _disable_byteorder_record: bool = False) -> None`
+- `torch.load` (callable) `(f: Union[str, os.PathLike[str], IO[bytes]], map_location: Union[Callable[[torch.types.Storage, str], torch.types.Storage], torch.device, str, dict[str, str], NoneType] = None, pickle_module: Any = None, *, weights_only: Optional[bool] = None, mmap: Optional[bool] = None, **pickle_load_args: Any) -> Any` kwargs verified: map_location, mmap, weights_only
+- `torch.device` (class) `(signature unavailable: builtin)`
+- `torch.set_default_device` (callable) `(device: 'Device') -> None`
+- `torch.empty_like` (callable) `(signature unavailable: builtin)`
+- `torch.zeros` (callable) `(signature unavailable: builtin)`
+- `torch.randn` (callable) `(signature unavailable: builtin)`
+- `torch.nn.utils.rnn.pad_sequence` (callable) `(sequences: Union[torch.Tensor, list[torch.Tensor]], batch_first: bool = False, padding_value: float = 0.0, padding_side: str = 'right') -> torch.Tensor`
+- `torch.utils.data.Dataset` (class) `()`
+- `torch.utils.data.IterableDataset` (class) `()`
+- `torch.profiler.profile` (class) `(*, activities: Optional[collections.abc.Iterable[torch._C._profiler.ProfilerActivity]] = None, schedule: Optional[Callable[[int], torch.profiler.profiler.ProfilerAction]] = None, on_trace_ready: Optional[Callable[..., Any]] = None, record_shapes: bool = False, profile_memory: bool = False, with_stack: bool = False, with_flops: bool = False, with_modules: bool = False, experimental_config: Optional[torch._C._profiler._ExperimentalConfig] = None, execution_trace_observer: Optional[torch.profiler.profiler._ITraceObserver] = None, acc_events: bool = False, use_cuda: Optional[bool] = None, custom_trace_id_callback: Optional[Callable[[], str]] = None) -> None` kwargs verified: activities, profile_memory, record_shapes, with_stack, schedule, on_trace_ready
+- `torch.profiler.ProfilerActivity` (class) `(signature unavailable: builtin)`
+- `torch.profiler.tensorboard_trace_handler` (callable) `(dir_name: str, worker_name: Optional[str] = None, use_gzip: bool = False)`
+- `torch.cuda.nvtx.range_push` (callable) `(msg)`
+- `torch.version.hip` (str)
+- `torch.version.cuda` (NoneType)
+- `torch.__version__` (TorchVersion)
+- `torch.cuda.get_arch_list` (callable) `() -> list[str]`
+- `torch.backends.cuda.enable_flash_sdp` (callable) `(enabled: bool)`
+- `torch.backends.cuda.enable_mem_efficient_sdp` (callable) `(enabled: bool)`
+- `torch.backends.cuda.enable_math_sdp` (callable) `(enabled: bool)`
+- `torch.backends.cuda.flash_sdp_enabled` (callable) `()`
+- `torch.backends.cuda.mem_efficient_sdp_enabled` (callable) `()`
+
+## Also verified present (resolved on torch 2.9.1 by gen_allow.py, 2026-12-24; signatures not recorded here)
+- `torch.distributed` (module; its fsdp submodule does not import on this build)
+- `torch.cuda.is_bf16_supported`
+- `torch.cuda.get_device_capability`
+- `torch.nn.Module.to_empty`
+- `torch.nn.Module.train`
+- `torch.nn.Module.cuda`
+- `torch.nn.LayerNorm`
+- `torch.nn.ModuleList`
+- `torch.nn.Dropout`
+- `torch.nn.Conv2d`
+- `torch.nn.BatchNorm2d`
+- `torch.nn.Sequential`
+- `torch.nn.functional.gelu`
+- `torch.nn.functional.linear`
+- `torch.nn.functional.softmax`
+- `torch.optim.Optimizer.step`
+- `torch.optim.lr_scheduler.LambdaLR`
+- `torch.Tensor.backward`
+- `torch.Tensor.item`
+- `torch.Tensor.requires_grad_`
+- `torch.Tensor.half`
+- `torch.Tensor.bfloat16`
+- `torch.Tensor.float`
+- `torch.Tensor.view`
+- `torch.Tensor.chunk`
+- `torch.Tensor.split`
+- `torch.Tensor.contiguous`
+- `torch.Tensor.copy_`
+- `torch.from_file`
+- `torch.manual_seed`
+- `torch.arange`
+- `torch.randint`
+- `torch.empty`
+- `torch.cat`
+- `torch.stack`
+
+## Not in this torch (do not write these)
+- `torch.cuda.memory._get_allocator_backend` (AttributeError)
+- `torch.distributed.fsdp.FullyShardedDataParallel` (AttributeError)
+- `torch.distributed.fsdp.CPUOffload` (AttributeError)
+- `torch.distributed.fsdp.fully_shard` (AttributeError)
+- `torch.distributed.fsdp.CPUOffloadPolicy` (AttributeError)
+- `torch.distributed.fsdp.MixedPrecisionPolicy` (AttributeError)
+- `torch.cuda.free_memory` (AttributeError)
+- `torch.cuda.clear_cache` (AttributeError)
+- `torch.cuda.memory_free` (AttributeError)
+- `torch.cuda.release_memory` (AttributeError)
+- `torch.cuda.amp.autocast_mode.autocast.set_dtype` (AttributeError)
+- `torch.optim.Adam8bit` (AttributeError)
+- `torch.optim.PagedAdamW` (AttributeError)
+- `torch.utils.checkpoint.activation_checkpoint` (AttributeError)
+- `torch.nn.functional.flash_attention` (AttributeError)
+- `torch.cuda.set_memory_limit` (AttributeError)
+
+## Allocator configuration
+- settings parser: accepted: expandable_segments:True, max_split_size_mb:128, garbage_collection_threshold:0.8, roundup_power2_divisions:4
+
+## Environment variable names that may be cited
+- `PYTORCH_CUDA_ALLOC_CONF`
+- `PYTORCH_HIP_ALLOC_CONF`
+- `PYTORCH_ALLOC_CONF`
+- `CUDA_VISIBLE_DEVICES`
+- `HIP_VISIBLE_DEVICES`
+- `PYTORCH_NO_CUDA_MEMORY_CACHING`
